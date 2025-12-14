@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Employees</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+    .top { display:flex; justify-content: space-between; align-items:center; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h2>Employees</h2>
+    <div><a href="/">Dashboard</a> • <a href="/attendance_page">Attendance</a></div>
+  </div>
+
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Created</th></tr>
+    {% for e in employees %}
+      <tr><td>{{ e.id }}</td><td>{{ e.name }}</td><td>{{ e.created_at }}</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

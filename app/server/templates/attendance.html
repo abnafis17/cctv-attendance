@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Attendance</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+    .top { display:flex; justify-content: space-between; align-items:center; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h2>Attendance (latest {{ limit }})</h2>
+    <div><a href="/">Dashboard</a> • <a href="/employees_page">Employees</a></div>
+  </div>
+
+  <table>
+    <tr><th>ID</th><th>Time</th><th>Name</th><th>Camera</th><th>Sim</th><th>Snapshot</th></tr>
+    {% for ev in events %}
+      <tr>
+        <td>{{ ev.id }}</td>
+        <td>{{ ev.ts }}</td>
+        <td>{{ ev.name }}</td>
+        <td>{{ ev.camera_id }}</td>
+        <td>{{ "%.2f"|format(ev.similarity) }}</td>
+        <td>{{ ev.snapshot_path or "" }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

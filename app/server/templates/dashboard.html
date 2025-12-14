@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CCTV Attendance Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .row { display: flex; gap: 24px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; flex: 1; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+    .top { display:flex; justify-content: space-between; align-items:center; margin-bottom: 16px; }
+    a { text-decoration: none; }
+    .badge { padding: 4px 8px; border-radius: 999px; background: #f3f3f3; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h2>📷 CCTV Attendance</h2>
+    <div>
+      <a href="/employees_page">Employees</a> •
+      <a href="/attendance_page">Attendance</a> •
+      <a href="/docs">API Docs</a>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h3>Employees <span class="badge">{{ employees|length }}</span></h3>
+      <table>
+        <tr><th>ID</th><th>Name</th></tr>
+        {% for e in employees %}
+          <tr><td>{{ e.id }}</td><td>{{ e.name }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Latest Attendance <span class="badge">{{ events|length }}</span></h3>
+      <table>
+        <tr><th>Time</th><th>Name</th><th>Camera</th><th>Sim</th></tr>
+        {% for ev in events %}
+          <tr>
+            <td>{{ ev.ts }}</td>
+            <td>{{ ev.name }}</td>
+            <td>{{ ev.camera_id }}</td>
+            <td>{{ "%.2f"|format(ev.similarity) }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <p style="margin-top:16px;">Refresh the page to update.</p>
+</body>
+</html>
